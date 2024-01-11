@@ -121,14 +121,14 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 983624795643242797}
   m_TextComponent: {fileID: 959632776166424058}
   m_Placeholder: {fileID: 1679474411126819958}
-  m_ContentType: 0
-  m_InputType: 0
+  m_ContentType: 8
+  m_InputType: 2
   m_AsteriskChar: 42
-  m_KeyboardType: 0
+  m_KeyboardType: 4
   m_LineType: 0
   m_HideMobileInput: 0
-  m_CharacterValidation: 0
-  m_CharacterLimit: 0
+  m_CharacterValidation: 1
+  m_CharacterLimit: 6
   m_OnSubmit:
     m_PersistentCalls:
       m_Calls: []
