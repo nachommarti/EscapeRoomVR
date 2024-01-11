@@ -7,6 +7,10 @@ public class InfoButton : MonoBehaviour
     private string apiURL = "https://api.openai.com/v1/chat/completions";
     private string apiKey = "YOUR_API_KEY";
 
+    public Transform playerTransform;
+    private float timeCounter = 0f;
+    private float interval = 10f;
+
     [System.Serializable]
     public class Message
     {
@@ -37,6 +41,29 @@ public class InfoButton : MonoBehaviour
     {
         Debug.Log("Button clicked!");
         StartCoroutine(SendRequestToChatGPT("Explain me the blockchain technology in 3 sentences."));
+    }
+
+    void Update()
+    {
+
+        timeCounter += Time.deltaTime;
+
+
+        // is player near
+        if (timeCounter >= interval &&
+            playerTransform.position.x > 2.5 &&
+            playerTransform.position.x < 5 &&
+            playerTransform.position.z > -12 &&
+            playerTransform.position.z < -7)
+        {
+            StartCoroutine(SendRequestToChatGPT("Explain me the blockchain technology in 3 sentences."));
+            timeCounter= 0f;
+        }
+    }
+
+    public void isPlayerNear()
+    {
+
     }
 
     IEnumerator SendRequestToChatGPT(string userMessage)

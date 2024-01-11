@@ -28,7 +28,7 @@ public class TutorialScript : MonoBehaviour
         if (!messageChanged)
         {
             yield return new WaitForSeconds(5f);
-            Debug.Log("Slept");
+            //Debug.Log("Slept");
             moveTutorialText.gameObject.SetActive(false);
             interactTutorialText.gameObject.SetActive(true);
             messageChanged = true;
