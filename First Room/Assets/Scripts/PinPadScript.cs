@@ -7,20 +7,37 @@ public class PinPadScript : MonoBehaviour
 {
     public GameObject textBoxPrefab;
     public AudioClip errorSound;
+    public Transform Player;
 
     private string correctPin = "231465";
 
-    // Start is called before the first frame update
     private void OnMouseDown()
     {
-        GameObject textBox = Instantiate(textBoxPrefab, transform.position + Vector3.up, Quaternion.identity);
-        InputField inputField = textBox.GetComponentInChildren<InputField>();
+        Debug.Log("Mouse over pinpad");
 
-        // Set up the function to be called when the TextBox input is submitted
-        inputField.onEndEdit.AddListener(delegate { CheckPin(inputField.text, textBox); });
+        if (Player)
+        {
+            float dist = Vector3.Distance(Player.position, transform.position);
+            if (dist < 15)
+            {
+                GameObject textBox = Instantiate(textBoxPrefab, transform.position + Vector3.up, Quaternion.identity);
+                InputField inputField = textBox.GetComponentInChildren<InputField>();
+
+                // Check if the InputField is found
+                if (inputField != null)
+                {
+                    // Set up the function to be called when the TextBox input is submitted
+                    inputField.onEndEdit.AddListener(delegate { CheckPin(inputField.text, textBox); });
+                }
+                else
+                {
+                    Debug.LogError("InputField not found in textBoxPrefab structure.");
+                }
+            }
+        }
+        
     }
 
-    // Update is called once per frame
     private void CheckPin(string input, GameObject textBox)
     {
         if (input == correctPin)
