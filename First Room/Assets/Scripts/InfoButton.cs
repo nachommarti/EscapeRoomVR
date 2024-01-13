@@ -37,13 +37,13 @@ public class InfoButton : MonoBehaviour
         public Message message;
     }
     
-    public void OnButtonClick()
+    public void OnMouseDown()
     {
         Debug.Log("Button clicked!");
         StartCoroutine(SendRequestToChatGPT("Explain me the blockchain technology in 3 sentences."));
     }
 
-    void Update()
+    /*void Update()
     {
 
         timeCounter += Time.deltaTime;
@@ -59,7 +59,7 @@ public class InfoButton : MonoBehaviour
             StartCoroutine(SendRequestToChatGPT("Explain me the blockchain technology in 3 sentences."));
             timeCounter= 0f;
         }
-    }
+    }*/
 
     public void isPlayerNear()
     {
