@@ -6,7 +6,7 @@ using UnityEngine.Video;
 public class VideoController : MonoBehaviour
 {
     public VideoPlayer videoPlayer;
-    public Transform playerTransform;
+    public Transform Player;
 
     Renderer planeRenderer;
 
@@ -21,21 +21,24 @@ public class VideoController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Check conditions for playing the video
-        if (playerTransform.position.x > 2.5 &&
-            playerTransform.position.x < 5 &&
-            playerTransform.position.z > -12 &&
-            playerTransform.position.z < -7)
+        if(Player)
         {
-            if (!videoPlayer.isPlaying) // Ensure the video isn't already playing
-            {
-                planeRenderer.enabled = true;
-                videoPlayer.Play();
-            }
-        }
+            // Check conditions for playing the video
+            float dist = Vector3.Distance(Player.position, transform.position);
 
-        if (!videoPlayer.isPlaying) { 
-            planeRenderer.enabled = false; 
+            if (dist < 3)
+            {
+                if (!videoPlayer.isPlaying) // Ensure the video isn't already playing
+                {
+                    planeRenderer.enabled = true;
+                    videoPlayer.Play();
+                }
+            }
+
+            if (!videoPlayer.isPlaying)
+            {
+                planeRenderer.enabled = false;
+            }
         }
     }
 }
