@@ -9,12 +9,14 @@ public class BookScript : MonoBehaviour
     public RawImage bookImage;
     public Text bookText;
 
-    private bool isBookOpen;
-    private bool mouseClickProcessed;
+    bool isBookOpen;
+    bool hasBeenOpened;
+    bool mouseClickProcessed;
 
     void Start()
     {
         isBookOpen = false;
+        hasBeenOpened = false;
         mouseClickProcessed = false;
         bookImage.gameObject.SetActive(false);
         bookText.gameObject.SetActive(false);
@@ -26,6 +28,10 @@ public class BookScript : MonoBehaviour
         bookText.gameObject.SetActive(true);
         if (!isBookOpen) 
         {
+            if (!hasBeenOpened)
+            {
+                // GPT saying “Oh! Three usages and three couch spots! What a coincidence!”
+            }
             isBookOpen = true;
         }
     }

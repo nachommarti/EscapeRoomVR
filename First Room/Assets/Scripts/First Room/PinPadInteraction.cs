@@ -37,8 +37,9 @@ public class PinpadInteraction : MonoBehaviour
         if (enteredPin == correctPin)
         {
             Debug.Log("Correct PIN! Door opens or other actions...");
-            // Add logic to open the door or advance the game
             doorController.OpenDoor();
+            // GPT saying “That one was easy, but now you need to look for the info!”
+
         }
         else
         {

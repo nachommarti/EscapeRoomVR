@@ -5,7 +5,8 @@ using UnityEngine;
 public class LockedDrawerController : MonoBehaviour
 {
     public Animator pull_01;
-    public bool open;
+    bool open;
+    bool hasBeenOpened;
     public Transform Player;
     public GameObject key;
     public AudioClip lockedSound;
@@ -13,6 +14,7 @@ public class LockedDrawerController : MonoBehaviour
     void Start()
     {
         open = false;
+        hasBeenOpened = false;
     }
 
     void OnMouseDown()
@@ -27,7 +29,12 @@ public class LockedDrawerController : MonoBehaviour
                     {
                         print("object name");
                         if (open == false)
-                        {
+                        { 
+                            if (!hasBeenOpened)
+                            {
+                                // GPT saying smth like "How did you find out!"
+                                hasBeenOpened = true;
+                            }
                             StartCoroutine(opening());
                         }
                         else
@@ -42,6 +49,7 @@ public class LockedDrawerController : MonoBehaviour
                     else
                     {
                         AudioSource.PlayClipAtPoint(lockedSound, transform.position);
+                        // GPT saying "That seems locked for now"
                     }
 
                 }
