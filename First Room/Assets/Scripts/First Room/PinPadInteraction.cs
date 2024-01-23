@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.XR.Interaction.Toolkit;
 
-public class PinpadInteraction : MonoBehaviour
+public class PinpadInteraction : XRSimpleInteractable
 {
     public GameObject pinInputPanel;
     public TMP_InputField pinInputField;
@@ -18,8 +19,16 @@ public class PinpadInteraction : MonoBehaviour
         pinInputField.onValueChanged.AddListener(OnPinValueChanged);
     }
 
-    private void OnMouseDown()
+    /*private void OnMouseDown()
     {
+        pinInputPanel.SetActive(true);
+        pinInputField.ActivateInputField();
+    }*/
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
+
         pinInputPanel.SetActive(true);
         pinInputField.ActivateInputField();
     }

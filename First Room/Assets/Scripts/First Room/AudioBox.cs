@@ -1,8 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.Networking;
 using System.Collections;
+using UnityEngine.XR.Interaction.Toolkit;
 
-public class AudioBox : MonoBehaviour
+public class AudioBox : XRSimpleInteractable
 {
     private string chatApiURL = "https://api.openai.com/v1/chat/completions";
     private string speechApiURL = "https://api.openai.com/v1/audio/speech";
@@ -25,8 +26,16 @@ public class AudioBox : MonoBehaviour
         }
     }
 
-    public void OnMouseDown()
+    /*public void OnMouseDown()
     {
+        Debug.Log("Button clicked!");
+        StartCoroutine(SendChatRequest("Explain the blockchain technology in 3 sentences!"));
+    }*/
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
+
         Debug.Log("Button clicked!");
         StartCoroutine(SendChatRequest("Explain the blockchain technology in 3 sentences!"));
     }
