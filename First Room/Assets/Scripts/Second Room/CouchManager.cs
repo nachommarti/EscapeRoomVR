@@ -22,17 +22,20 @@ public class CouchManager : MonoBehaviour
         {
             case "Correct 1":
                 placed1.SetActive(true);
-                //PostItManager.currentPostIt.SetActive(false);
+                //checkRenderer();
+                PostItManager.placedOnCouch = true;
                 break;
 
             case "Correct 2":
                 placed2.SetActive(true);
-                //PostItManager.currentPostIt.SetActive(false);
+                //checkRenderer();
+                PostItManager.placedOnCouch = true;
                 break;
 
             case "Correct 3":
                 placed3.SetActive(true);
-                //PostItManager.currentPostIt.SetActive(false);
+                //checkRenderer();
+                PostItManager.placedOnCouch = true;
                 break;
 
             default:
@@ -40,6 +43,12 @@ public class CouchManager : MonoBehaviour
                 break;
         }
     }
+
+    /*private void checkRenderer()
+    {
+        PostItManager.currentPostIt.GetComponent<MeshRenderer>().enabled = false;
+        Debug.Log("Not enabled");
+    }*/
 
     private void Update()
     {

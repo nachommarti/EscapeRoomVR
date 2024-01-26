@@ -6,4 +6,5 @@ public class PostItManager : MonoBehaviour
 {
     public static GameObject currentPostIt;
     public static bool postItOnHand;
+    public static bool placedOnCouch;
 }

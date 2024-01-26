@@ -53,7 +53,11 @@ public class PostItScript : MonoBehaviour
                     Debug.Log("Post-it dropped!");
                     postItImage.gameObject.SetActive(false);
                     postItText.gameObject.SetActive(false);
-                    if (name == "Plane") GetComponent<MeshRenderer>().enabled = true;
+                    if (name == "Plane" || !PostItManager.placedOnCouch)
+                    {
+                        GetComponent<MeshRenderer>().enabled = true;
+                    }
+                    if (PostItManager.placedOnCouch) PostItManager.placedOnCouch = false;
                     PostItManager.postItOnHand = false;
                     PostItManager.currentPostIt = null;
                 }
