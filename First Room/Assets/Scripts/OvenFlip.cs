@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
 
-public class OvenFlip : XRSimpleInteractable
+public class OvenFlip : XRSimpleInteractable 
 {
 
     public Animator openandcloseoven;
@@ -17,7 +17,7 @@ public class OvenFlip : XRSimpleInteractable
     {
         open = false;
     }
-    /*
+    
     void OnMouseOver()
     {
         {
@@ -49,9 +49,9 @@ public class OvenFlip : XRSimpleInteractable
             }
 
         }
-    }*/
+    }
 
-    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    /*protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
         base.OnSelectEntered(args);
 
@@ -64,7 +64,7 @@ public class OvenFlip : XRSimpleInteractable
         {
             StartCoroutine(closing());
         }
-    }
+    }*/
 
     IEnumerator opening()
     {

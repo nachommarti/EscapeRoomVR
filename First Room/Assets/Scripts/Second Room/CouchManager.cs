@@ -22,19 +22,16 @@ public class CouchManager : MonoBehaviour
         {
             case "Correct 1":
                 placed1.SetActive(true);
-                //checkRenderer();
                 PostItManager.placedOnCouch = true;
                 break;
 
             case "Correct 2":
                 placed2.SetActive(true);
-                //checkRenderer();
                 PostItManager.placedOnCouch = true;
                 break;
 
             case "Correct 3":
                 placed3.SetActive(true);
-                //checkRenderer();
                 PostItManager.placedOnCouch = true;
                 break;
 
@@ -44,18 +41,12 @@ public class CouchManager : MonoBehaviour
         }
     }
 
-    /*private void checkRenderer()
-    {
-        PostItManager.currentPostIt.GetComponent<MeshRenderer>().enabled = false;
-        Debug.Log("Not enabled");
-    }*/
-
     private void Update()
     {
         if (placed1.activeSelf && placed2.activeSelf && placed3.activeSelf)
         {
             doorController.OpenDoor();
-            // GPT saying smth like "What? How did you solve that!? Anyway, this is the real and final test!"
+            // GPT saying smth like "What? How did you solve that!? Congratulations! I'm sorry, this is all my mum allowed me to buy...
         }
     }
 }
