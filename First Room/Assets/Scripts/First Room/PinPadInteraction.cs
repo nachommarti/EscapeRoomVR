@@ -18,8 +18,8 @@ public class PinpadInteraction : XRSimpleInteractable
         pinInputPanel.SetActive(false);
         pinInputField.onValueChanged.AddListener(OnPinValueChanged);
     }
-
-    /*private void OnMouseDown()
+    /*
+    private void OnMouseDown()
     {
         pinInputPanel.SetActive(true);
         pinInputField.ActivateInputField();

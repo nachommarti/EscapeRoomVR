@@ -3,89 +3,84 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
-namespace SojaExiles
-
+public class Drawer_Pull_X : XRSimpleInteractable
 {
 
-	public class Drawer_Pull_X : XRSimpleInteractable
+    public Animator pull_01;
+    public bool open;
+    public Transform Player;
+    private bool enable = false;
+
+    void Start()
     {
+        open = false;
+    }
 
-		public Animator pull_01;
-		public bool open;
-		public Transform Player;
-        private bool enable = false;
-
-        void Start()
-		{
-			open = false;
-		}
-
-		/*void OnMouseOver()
-		{
-			{
-				if (Player)
-				{
-					float dist = Vector3.Distance(Player.position, transform.position);
-					if (dist < 10)
-					{
-						print("object name");
-						if (open == false)
-						{
-							if (Input.GetMouseButtonDown(0))
-							{
-								StartCoroutine(opening());
-							}
-						}
-						else
-						{
-							if (open == true)
-							{
-								if (Input.GetMouseButtonDown(0))
-								{
-									StartCoroutine(closing());
-								}
-							}
-
-						}
-
-					}
-				}
-
-			}
-
-		}*/
-
-        protected override void OnSelectEntered(SelectEnterEventArgs args)
+    /*
+    void OnMouseOver()
+    {
         {
-            base.OnSelectEntered(args);
+            if (Player)
+            {
+                float dist = Vector3.Distance(Player.position, transform.position);
+                if (dist < 10)
+                {
+                    print("object name");
+                    if (open == false)
+                    {
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            StartCoroutine(opening());
+                        }
+                    }
+                    else
+                    {
+                        if (open == true)
+                        {
+                            if (Input.GetMouseButtonDown(0))
+                            {
+                                StartCoroutine(closing());
+                            }
+                        }
 
-            enable = !enable;
-            if (enable == true)
-            {
-                StartCoroutine(opening());
+                    }
+
+                }
             }
-            else
-            {
-                StartCoroutine(closing());
-            }
+
         }
+    }*/
 
-        IEnumerator opening()
-		{
-			print("you are opening the door");
-			pull_01.Play("openpull_01");
-			open = true;
-			yield return new WaitForSeconds(.5f);
-		}
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
 
-		IEnumerator closing()
-		{
-			print("you are closing the door");
-			pull_01.Play("closepush_01");
-			open = false;
-			yield return new WaitForSeconds(.5f);
-		}
+        enable = !enable;
+        if (enable == true)
+        {
+            StartCoroutine(opening());
+        }
+        else
+        {
+            StartCoroutine(closing());
+        }
+    }
+
+    IEnumerator opening()
+    {
+        print("you are opening the door");
+        pull_01.Play("openpull_01");
+        open = true;
+        yield return new WaitForSeconds(.5f);
+    }
+
+    IEnumerator closing()
+    {
+        print("you are closing the door");
+        pull_01.Play("closepush_01");
+        open = false;
+        yield return new WaitForSeconds(.5f);
+    }
 
 
-	}
 }

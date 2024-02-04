@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class opencloseDoor1 : MonoBehaviour //XRSimpleInteractable
+public class opencloseDoor1 : XRSimpleInteractable
 {
 
     public Animator openandclose1;
@@ -17,6 +17,7 @@ public class opencloseDoor1 : MonoBehaviour //XRSimpleInteractable
         open = false;
     }
 
+    /*
     void OnMouseOver()
     {
         {
@@ -48,8 +49,8 @@ public class opencloseDoor1 : MonoBehaviour //XRSimpleInteractable
             }
 
         }
-    }
-    /*
+    }*/
+    
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
         base.OnSelectEntered(args);
@@ -63,7 +64,7 @@ public class opencloseDoor1 : MonoBehaviour //XRSimpleInteractable
         {
             StartCoroutine(closing());
         }
-    }*/
+    }
 
     IEnumerator opening()
     {
