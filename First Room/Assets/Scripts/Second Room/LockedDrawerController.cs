@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
-public class LockedDrawerController : MonoBehaviour
+public class LockedDrawerController : XRSimpleInteractable //MonoBehaviour
 {
     public Animator pull_01;
     bool open;
@@ -10,6 +11,7 @@ public class LockedDrawerController : MonoBehaviour
     public Transform Player;
     public GameObject key;
     public AudioClip lockedSound;
+    private bool enable = false;
 
     void Start()
     {
@@ -17,6 +19,7 @@ public class LockedDrawerController : MonoBehaviour
         hasBeenOpened = false;
     }
 
+    /*
     void OnMouseDown()
     {
         {
@@ -55,6 +58,30 @@ public class LockedDrawerController : MonoBehaviour
                 }
             }
 
+        }
+
+    }*/
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
+
+        enable = !enable;
+        if (!key.activeSelf) 
+        {
+            if (enable == true)
+            {
+                StartCoroutine(opening());
+            }
+            else
+            {
+                StartCoroutine(closing());
+            }
+        }
+        else
+        {
+            AudioSource.PlayClipAtPoint(lockedSound, transform.position);
+            // GPT saying "That seems locked for now"
         }
 
     }

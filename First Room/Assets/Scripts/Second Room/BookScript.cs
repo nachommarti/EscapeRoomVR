@@ -2,12 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit;
 
-public class BookScript : MonoBehaviour
+public class BookScript : XRSimpleInteractable //MonoBehaviour
 {
     public RawImage bookImage;
-    public Text bookText;
+    // public Text bookText;
 
     bool isBookOpen;
     bool hasBeenOpened;
@@ -19,13 +21,14 @@ public class BookScript : MonoBehaviour
         hasBeenOpened = false;
         mouseClickProcessed = false;
         bookImage.gameObject.SetActive(false);
-        bookText.gameObject.SetActive(false);
+        // bookText.gameObject.SetActive(false);
     }
 
+    /*
     private void OnMouseDown()
     {
         bookImage.gameObject.SetActive(true);
-        bookText.gameObject.SetActive(true);
+        // bookText.gameObject.SetActive(true);
         if (!isBookOpen) 
         {
             if (!hasBeenOpened)
@@ -34,9 +37,16 @@ public class BookScript : MonoBehaviour
             }
             isBookOpen = true;
         }
+    }*/
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
+
+        bookImage.gameObject.SetActive(true);
     }
 
-    
+
     private void Update()
     {
         if (isBookOpen) 
@@ -47,7 +57,7 @@ public class BookScript : MonoBehaviour
                 if (Input.GetMouseButtonDown(0))
                 {
                     bookImage.gameObject.SetActive(false);
-                    bookText.gameObject.SetActive(false);
+                    // bookText.gameObject.SetActive(false);
                     isBookOpen = false;
                     mouseClickProcessed = false;
                 }

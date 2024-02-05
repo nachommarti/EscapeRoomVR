@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit;
 
-public class KeyScript : MonoBehaviour
+public class KeyScript : XRSimpleInteractable //MonoBehaviour
 {
     public Transform player;
 
+    /*
     private void OnMouseDown()
     {
         Debug.Log("Mouse over key");
@@ -21,5 +23,19 @@ public class KeyScript : MonoBehaviour
             }
         }
 
+    }*/
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
+
+        if (player)
+        {
+            float dist = Vector3.Distance(player.position, transform.position);
+            if (dist < 5)
+            {
+                gameObject.SetActive(false);
+            }
+        }
     }
 }
