@@ -2,20 +2,23 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.XR.Interaction.Toolkit;
+using System.Collections.Generic;
 
 public class PinpadInteraction : XRSimpleInteractable
 {
-    public GameObject pinInputPanel;
+    public GameObject pinInputCanvas;
     public TMP_InputField pinInputField;
     public DoorOpening doorController;
 
     public AudioClip errorSound;
 
+    public List<int> inputPasswordList = new List<int>();
+
     private string correctPin = "231465"; 
 
     private void Start()
     {
-        pinInputPanel.SetActive(false);
+        pinInputCanvas.SetActive(false);
         pinInputField.onValueChanged.AddListener(OnPinValueChanged);
     }
     /*
@@ -25,11 +28,45 @@ public class PinpadInteraction : XRSimpleInteractable
         pinInputField.ActivateInputField();
     }*/
 
+    public void PlayerNumberEntry(int number)
+    {
+        if(inputPasswordList.Count >= 6) 
+        {
+            return;
+        }
+
+        inputPasswordList.Add(number);
+
+        UpdateDisplay();
+    }
+
+    private void UpdateDisplay()
+    {
+        pinInputField.text = null;
+
+        for(int i = 0; i < inputPasswordList.Count; i++)
+        {
+            pinInputField.text += inputPasswordList[i];
+        }
+    }
+
+    public void DeleteEntry()
+    {
+        if (inputPasswordList.Count <= 0)
+        {
+            return;
+        }
+
+        inputPasswordList.RemoveAt(inputPasswordList.Count - 1);
+
+        UpdateDisplay();
+    }
+
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
         base.OnSelectEntered(args);
 
-        pinInputPanel.SetActive(true);
+        pinInputCanvas.SetActive(true);
         pinInputField.ActivateInputField();
     }
 
@@ -56,12 +93,13 @@ public class PinpadInteraction : XRSimpleInteractable
             AudioSource.PlayClipAtPoint(errorSound, transform.position);
             // Clear the input field for retry
             pinInputField.text = "";
+            inputPasswordList.Clear();
         }
         ClosePinInputPanel(); // Close panel whether PIN is correct or not
     }
 
     public void ClosePinInputPanel()
     {
-        pinInputPanel.SetActive(false);
+        pinInputCanvas.SetActive(false);
     }
 }
