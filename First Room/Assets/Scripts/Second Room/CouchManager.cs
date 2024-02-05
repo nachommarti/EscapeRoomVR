@@ -1,13 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
-public class CouchManager : MonoBehaviour
+public class CouchManager : XRSimpleInteractable //MonoBehaviour
 {
     public GameObject placed1;
     public GameObject placed2;
     public GameObject placed3;
     public DoorOpening doorController;
+    public GameObject bookImage;
 
     private void Start()
     {
@@ -16,6 +18,7 @@ public class CouchManager : MonoBehaviour
         placed3.SetActive(false);
     }
 
+    /*
     private void OnMouseDown()
     {
         switch (PostItManager.currentPostIt.name)
@@ -38,6 +41,36 @@ public class CouchManager : MonoBehaviour
             default:
                 // GPT saying "That doesn't seem right"
                 break;
+        }
+    }*/
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntered(args);
+
+        if(bookImage.activeSelf)
+        {
+            switch (PostItManager.currentPostIt.name)
+            {
+                case "Correct 1":
+                    placed1.SetActive(true);
+                    PostItManager.placedOnCouch = true;
+                    break;
+
+                case "Correct 2":
+                    placed2.SetActive(true);
+                    PostItManager.placedOnCouch = true;
+                    break;
+
+                case "Correct 3":
+                    placed3.SetActive(true);
+                    PostItManager.placedOnCouch = true;
+                    break;
+
+                default:
+                    // GPT saying "That doesn't seem right"
+                    break;
+            }
         }
     }
 
