@@ -22,6 +22,8 @@ public class TutorialScript : MonoBehaviour
     public Transform startGameLocation;
     public Vector3 teleportPosition = new Vector3(-4, 1.27f, -5);
 
+    public AudioBox audioBox;
+
 
     private void Start()
     {
@@ -93,6 +95,12 @@ public class TutorialScript : MonoBehaviour
 
             // Re-enable the Character Controller
             controller.enabled = true;
+
+            audioBox.PromptToSpeech("Now when the game starts, I want the player to hear a greeting message. " +
+                "The answers(with tone, context etc.) should seem like: \"HEY, you finally woke up, but all the " +
+                "doors are locked hahaha. You should solve some puzzles about blockchain technology to escape but " +
+                "since you never learned things about it I doubt it. Lets see if you can do it\". Give me just the " +
+                "greetings message without any extra sentences. The greetings should be short and concise. Max 3 sentences.");
         }
         else
         {

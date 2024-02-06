@@ -13,6 +13,8 @@ public class LockedDrawerController : XRSimpleInteractable //MonoBehaviour
     public AudioClip lockedSound;
     private bool enable = false;
 
+    public AudioBox audioBox;
+
     void Start()
     {
         open = false;
@@ -82,6 +84,7 @@ public class LockedDrawerController : XRSimpleInteractable //MonoBehaviour
         {
             AudioSource.PlayClipAtPoint(lockedSound, transform.position);
             // GPT saying "That seems locked for now"
+            audioBox.TextToSpeech("Oh, I guess you are missing something to open the drawer.");
         }
 
     }

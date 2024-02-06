@@ -14,7 +14,9 @@ public class PinpadInteraction : XRSimpleInteractable
 
     public List<int> inputPasswordList = new List<int>();
 
-    private string correctPin = "231465"; 
+    private string correctPin = "312465"; 
+
+    public AudioBox audioBox;
 
     private void Start()
     {
@@ -84,18 +86,21 @@ public class PinpadInteraction : XRSimpleInteractable
         {
             Debug.Log("Correct PIN! Door opens or other actions...");
             doorController.OpenDoor();
-            // GPT saying “That one was easy, but now you need to look for the info!”
+
+            audioBox.PromptToSpeech("Now the player could solve the puzzle in the first room and could reach to the second room. But the puzzle in the second room is more complex." +
+                "You should congratulate him and show that you are suprised he could solve it so fast, but he should be aware of the puzzle in the second room." +
+                "The message should be like 'WOW, you really solved it. Appearently the blockchain technology is not that hard to learn, ha? But now, let's see if you can solve more complex puzzles, hahaha!" +
+                "Give just a message like that. Not any extra sentences. The message should be short and concise. Max 5 sentences. Can be shorter though. You can impress me.");
 
         }
         else
         {
             Debug.Log("Incorrect PIN! Display a message or take other actions...");
             AudioSource.PlayClipAtPoint(errorSound, transform.position);
-            // Clear the input field for retry
             pinInputField.text = "";
             inputPasswordList.Clear();
         }
-        ClosePinInputPanel(); // Close panel whether PIN is correct or not
+        ClosePinInputPanel(); 
     }
 
     public void ClosePinInputPanel()

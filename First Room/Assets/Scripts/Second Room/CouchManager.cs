@@ -10,6 +10,7 @@ public class CouchManager : XRSimpleInteractable //MonoBehaviour
     public GameObject placed3;
     public DoorOpening doorController;
     public GameObject bookImage;
+    public AudioBox audioBox;
 
     private void Start()
     {
@@ -68,9 +69,11 @@ public class CouchManager : XRSimpleInteractable //MonoBehaviour
                     break;
 
                 default:
-                    // GPT saying "That doesn't seem right"
                     break;
             }
+        }  else
+        {
+            audioBox.TextToSpeech("haha, you think you are so smart? Without solving the puzzle and learning about blockchain technology, you can't escape the room.");
         }
     }
 

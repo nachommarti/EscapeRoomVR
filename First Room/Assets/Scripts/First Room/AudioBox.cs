@@ -10,7 +10,13 @@ public class AudioBox : XRSimpleInteractable
     private string apiKey = "YOUR_API_KEY";
     private AudioSource audioSource; // Reference to the AudioSource component
     private string audioFilePath;
-   
+    public string userPromptBeginning = "I have a unity \"escape the room\" project. The context of the game: " +
+        "I am a person who is really interested in blockchain technologies and want my friend also learn and show " +
+        "interest in blockchain technologies, but he never shows interest. So I lock my friend in this " +
+        "\"escape the room\" game, so the only way of him escaping is solving puzzles about blockchain technologies " +
+        "and by that he will learn things about blockchain technologies. Until finishing the game, the player should " +
+        "not know who locked him there.\r\nDuring the game, there is microphone in the room, from there comes a " +
+        "voice(actually me, but the player will not understand it, since the voice is anonymous).";
 
     void Start()
     {
@@ -40,13 +46,27 @@ public class AudioBox : XRSimpleInteractable
         StartCoroutine(SendChatRequest("Explain the blockchain technology in 3 sentences!"));
     }
 
+    public void PromptToSpeech(string prompt)
+    {
+        StartCoroutine(SendChatRequest(userPromptBeginning + prompt));
+    }
+
+    public void TextToSpeech(string text)
+    {
+        StartCoroutine(SendSpeechRequest(text));
+    }
+
     IEnumerator SendChatRequest(string userMessage)
     {
         var requestData = new ChatRequestData
         {
             messages = new Message[]
             {
-                new Message { role = "system", content = "You are a helpful assistant." },
+                new Message { role = "system", content = "You are a helpful assistant embedded within a blockchain-themed 'Escape the Room' game. " +
+                "Your primary role is to guide the player through various blockchain-related puzzles and challenges. " +
+                "While doing so, you should maintain an informal and friendly tone, subtly educating the player about blockchain technology. " +
+                "Your responses should be concise, engaging, and designed to assist the player in solving puzzles while fostering a deeper interest " +
+                "and understanding of blockchain concepts. You can also mock and taunt the player sometimes since you are actually a close friend." },
                 new Message { role = "user", content = userMessage }
             }
         };
@@ -143,7 +163,7 @@ public class AudioBox : XRSimpleInteractable
     [System.Serializable]
     public class ChatRequestData
     {
-        public string model = "gpt-3.5-turbo";
+        public string model = "gpt-4-0125-preview";
         public Message[] messages;
     }
 

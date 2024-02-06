@@ -1483,7 +1483,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &98091904
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1500,7 +1500,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 58, y: -31.7}
+  m_AnchoredPosition: {x: 58, y: -20.9}
   m_SizeDelta: {x: 30, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &98091905
@@ -4229,7 +4229,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &212285826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6729,6 +6729,7 @@ MonoBehaviour:
   gameStarted: 0
   startGameLocation: {fileID: 391805297}
   teleportPosition: {x: -4, y: 1.27, z: -5}
+  audioBox: {fileID: 1091259369}
 --- !u!1 &368095624 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 475205527902490158, guid: 226aa234041d2be48881aab9632ea78e, type: 3}
@@ -7022,6 +7023,7 @@ MonoBehaviour:
   placed3: {fileID: 1236949461}
   doorController: {fileID: 650982295}
   bookImage: {fileID: 972392080}
+  audioBox: {fileID: 1091259369}
 --- !u!1001 &372122604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11310,7 +11312,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &721578005
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11319,7 +11321,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721578004}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -20.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11327,7 +11329,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -59.2, y: 115.5}
+  m_AnchoredPosition: {x: -32.3, y: 87}
   m_SizeDelta: {x: 169.61, y: 39.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &721578006
@@ -15184,7 +15186,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1091259364}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -15236,8 +15238,8 @@ Transform:
   m_GameObject: {fileID: 1091259364}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.382, y: 1.075, z: -16.258}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: 6.988, y: 1.075, z: -16.801}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -15344,6 +15346,17 @@ MonoBehaviour:
   m_OnDeactivate:
     m_PersistentCalls:
       m_Calls: []
+  userPromptBeginning: 'I have a unity "escape the room" project. The context of
+    the game: I am a person who is really interested in blockchain technologies and
+    want my friend also learn and show interest in blockchain technologies, but he
+    never shows interest. So I lock my friend in this "escape the room" game, so
+    the only way of him escaping is solving puzzles about blockchain technologies
+    and by that he will learn things about blockchain technologies. Until finishing
+    the game, the player should not know who locked him there.
+
+    During the game,
+    there is microphone in the room, from there comes a voice(actually me, but the
+    player will not understand it, since the voice is anonymous).'
 --- !u!82 &1091259370
 AudioSource:
   m_ObjectHideFlags: 0
@@ -18187,6 +18200,7 @@ MonoBehaviour:
   Player: {fileID: 777494769}
   key: {fileID: 186353458}
   lockedSound: {fileID: 8300000, guid: 6c92d5ffefa99de4bbddf6e0b1d48a85, type: 3}
+  audioBox: {fileID: 1091259369}
 --- !u!1 &1262694436
 GameObject:
   m_ObjectHideFlags: 0
@@ -19548,6 +19562,7 @@ MonoBehaviour:
   doorController: {fileID: 114013929}
   errorSound: {fileID: 8300000, guid: 6cf44ab6e984875498f863b455d699df, type: 3}
   inputPasswordList: 
+  audioBox: {fileID: 1091259369}
 --- !u!1 &1331714783 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 475205527902490158, guid: 226aa234041d2be48881aab9632ea78e, type: 3}
