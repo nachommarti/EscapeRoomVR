@@ -9,12 +9,12 @@ public class CameraControlScript : MonoBehaviour
     // speed
     private float moveSpeed = 4.0f;
     private float rotateSpeed = 200.0f;
-    public TutorialScript tutorialScript;
+    //public TutorialScript tutorialScript;
     
     // Start is called before the first frame update
     void Start()
     {
-        tutorialScript = FindObjectOfType(typeof(TutorialScript)) as TutorialScript;
+        //tutorialScript = FindObjectOfType(typeof(TutorialScript)) as TutorialScript;
     }
 
     // Update is called once per frame
@@ -29,7 +29,7 @@ public class CameraControlScript : MonoBehaviour
         transform.position += movement;
         if (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0)
         {
-            if (tutorialScript != null) StartCoroutine(tutorialScript.ShowInteractTutorial());
+            //if (tutorialScript != null) StartCoroutine(tutorialScript.ShowInteractTutorial());
         }
 
         // rotation
