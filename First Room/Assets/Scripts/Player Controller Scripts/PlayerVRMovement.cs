@@ -21,13 +21,10 @@ namespace SojaExiles
         // Update is called once per frame
         void Update()
         {
-            // Get input from the thumbstick or touchpad (depends on your controller)
             if (controller.inputDevice.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 inputVector))
             {
-                // Calculate movement direction based on input
                 Vector3 moveDirection = transform.TransformDirection(new Vector3(inputVector.x, 0, inputVector.y));
 
-                // Move the player using CharacterController
                 characterController.Move(moveDirection * speed * Time.deltaTime);
             }
         }

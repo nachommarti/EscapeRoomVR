@@ -40,7 +40,7 @@ public class TutorialScript : MonoBehaviour
     {
         if (!playerMoved)
         {
-            if (player.position != startPosition)
+            if (player.position.x != startPosition.x || player.position.z != startPosition.z)
             {
                 playerMoved = true;
                 moveTutorialText.gameObject.SetActive(false);
@@ -87,13 +87,10 @@ public class TutorialScript : MonoBehaviour
         CharacterController controller = player.GetComponent<CharacterController>();
         if (controller != null)
         {
-            // Disable the Character Controller
             controller.enabled = false;
 
-            // Set the player's position and rotation
             player.position = teleportPosition;
 
-            // Re-enable the Character Controller
             controller.enabled = true;
 
             audioBox.PromptToSpeech("Now when the game starts, I want the player to hear a greeting message. " +
@@ -104,7 +101,6 @@ public class TutorialScript : MonoBehaviour
         }
         else
         {
-            // Fallback in case there is no Character Controller
             player.position = teleportPosition;
         }
 

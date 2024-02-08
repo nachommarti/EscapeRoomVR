@@ -10,7 +10,7 @@ public class opencloseDoor : XRSimpleInteractable
     public Animator openandclose;
     public bool open;
     public Transform Player;
-    public float interactionDistance = 15f; // Interaction distance
+    public float interactionDistance = 15f;
     private bool enable = false;
 
     void Start()

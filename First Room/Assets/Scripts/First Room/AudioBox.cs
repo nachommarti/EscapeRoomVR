@@ -8,7 +8,7 @@ public class AudioBox : XRSimpleInteractable
     private string chatApiURL = "https://api.openai.com/v1/chat/completions";
     private string speechApiURL = "https://api.openai.com/v1/audio/speech";
     private string apiKey = "YOUR_API_KEY";
-    private AudioSource audioSource; // Reference to the AudioSource component
+    private AudioSource audioSource;
     private string audioFilePath;
     public string userPromptBeginning = "I have a unity \"escape the room\" project. The context of the game: " +
         "I am a person who is really interested in blockchain technologies and want my friend also learn and show " +
@@ -20,14 +20,14 @@ public class AudioBox : XRSimpleInteractable
 
     void Start()
     {
-        audioSource = GetComponent<AudioSource>(); // Ensure there's an AudioSource component
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
     {
         if (!audioSource.isPlaying && audioSource.clip != null && System.IO.File.Exists(audioFilePath))
         {
-            System.IO.File.Delete(audioFilePath); // Delete the audio file after playing
+            System.IO.File.Delete(audioFilePath);
             audioSource.clip = null;
         }
     }
@@ -91,7 +91,6 @@ public class AudioBox : XRSimpleInteractable
                 var responseObject = JsonUtility.FromJson<ChatResponseData>(webRequest.downloadHandler.text);
                 string assistantMessage = responseObject.choices[0].message.content;
 
-                // Start speech synthesis coroutine
                 StartCoroutine(SendSpeechRequest(assistantMessage));
             }
         }
@@ -122,11 +121,10 @@ public class AudioBox : XRSimpleInteractable
             }
             else
             {
-                // Save the received MP3 data to a local file
                 audioFilePath = Application.persistentDataPath + "/speech.mp3";
                 System.IO.File.WriteAllBytes(audioFilePath, webRequest.downloadHandler.data);
 
-                // Load the saved MP3 file into an AudioClip
+               
                 using (UnityWebRequest audioRequest = UnityWebRequestMultimedia.GetAudioClip("file://" + audioFilePath, AudioType.MPEG))
                 {
                     yield return audioRequest.SendWebRequest();

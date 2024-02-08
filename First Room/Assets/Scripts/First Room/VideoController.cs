@@ -23,12 +23,11 @@ public class VideoController : MonoBehaviour
     {
         if(Player)
         {
-            // Check conditions for playing the video
             float dist = Vector3.Distance(Player.position, transform.position);
 
             if (dist < 3)
             {
-                if (!videoPlayer.isPlaying) // Ensure the video isn't already playing
+                if (!videoPlayer.isPlaying)
                 {
                     planeRenderer.enabled = true;
                     videoPlayer.Play();
