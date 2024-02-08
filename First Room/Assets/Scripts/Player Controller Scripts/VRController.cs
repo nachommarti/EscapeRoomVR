@@ -41,6 +41,16 @@ public class PlayerMovement : MonoBehaviour
                 Vector3 movementVector = direction.normalized * moveSpeed * Time.deltaTime;
                 controller.Move(movementVector);
             }
+
+            isGrounded = controller.isGrounded;
+            if (isGrounded && velocity.y < 0)
+            {
+                velocity.y = -2f;
+            }
+
+            velocity.y += gravity * Time.deltaTime;
+
+            controller.Move(velocity * Time.deltaTime);
         }
 
         // Keyboard and Mouse Input for Non-VR Testing (Can be removed for VR-only gameplay)
